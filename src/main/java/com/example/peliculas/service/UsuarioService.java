@@ -4,6 +4,9 @@ import com.example.peliculas.model.Usuario;
 import com.example.peliculas.repository.UsuarioRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -14,6 +17,8 @@ public class UsuarioService implements IUsuarioService{
 
     @Autowired
     private UsuarioRepository usuarioRepository;
+    @Autowired
+    private IUsuarioService iUsuarioService;
 
     @Override
     public List<Usuario> findAll() {
@@ -26,14 +31,10 @@ public class UsuarioService implements IUsuarioService{
         return usuarioRepository.findById(id).orElse(null);
     }
 
-    @Override
-    public void save(String nombre, String email) {
-        Usuario usuario = new Usuario();
-        usuario.setNombre(nombre);
-        usuario.setEmail(email);
-        usuario.setCreado_en(LocalDate.now().toString());
-        usuarioRepository.save(usuario);
 
+    @Override
+    public void save(Usuario usuario) {
+        usuarioRepository.save(usuario);
     }
 
     @Override
@@ -41,4 +42,6 @@ public class UsuarioService implements IUsuarioService{
         usuarioRepository.deleteById(id);
 
     }
+
+
 }

@@ -2,6 +2,7 @@ package com.example.peliculas.controller;
 
 import com.example.peliculas.model.Usuario;
 import com.example.peliculas.service.IUsuarioService;
+import com.example.peliculas.service.UsuarioService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -23,13 +24,18 @@ public class UsuarioController {
         return usuarioService.findById(id);
     }
 
-    @GetMapping("/usuarios/")
-    public void saveUsuario(@RequestParam String nombre, @RequestParam String email) {
-        usuarioService.save(nombre, email);
+    @PostMapping("/usuarios/")
+    public void saveUsuario(@RequestBody Usuario usuario) {
+        usuarioService.save(usuario);
     }
 
-    @GetMapping("/usuarios/delete/{id}")
+    @DeleteMapping("/usuarios/{id}")
     public void deleteUsuario(@PathVariable Long id) {
         usuarioService.deleteById(id);
+    }
+
+    @PutMapping("/usuarios/{id}")
+    public void updateUsuario(@RequestBody Usuario usuario) {
+        usuarioService.save(usuario);
     }
 }
